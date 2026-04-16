@@ -109,25 +109,43 @@
   function injectGraph(charts) {
     const container = document.createElement('div');
     container.id = 'riseup-cashflow-graph';
-    container.style.cssText = 'margin: 20px; padding: 16px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-family: system-ui, sans-serif;';
+    container.className = 'card container-padding card-wrapper';
+    container.style.cssText = 'font-family: SimplerPro, system-ui, sans-serif;';
 
-    const title = document.createElement('h2');
-    title.textContent = 'Cashflow Prediction';
-    title.style.cssText = 'margin: 0 0 16px; font-size: 18px; color: #333;';
-    container.appendChild(title);
+    const content = document.createElement('div');
+    content.className = 'content card-body card-padding';
+
+    const header = document.createElement('div');
+    header.className = 'container-padding';
+    header.style.cssText = 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;';
+    
+    const title = document.createElement('span');
+    title.className = 'ri-medium-bold-headline';
+    title.style.cssText = 'color: #202125;';
+    title.textContent = 'תזר מצב חשבונות';
+    header.appendChild(title);
+    
+    const subtitle = document.createElement('span');
+    subtitle.className = 'ri-label';
+    subtitle.style.cssText = 'color: #8e8c8c;';
+    subtitle.textContent = 'תחזית יתרה';
+    header.appendChild(subtitle);
+    
+    content.appendChild(header);
 
     const tabsContainer = document.createElement('div');
     tabsContainer.style.cssText = 'display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;';
 
     const chartsContainer = document.createElement('div');
-    chartsContainer.style.cssText = 'position: relative; height: 300px;';
+    chartsContainer.style.cssText = 'position: relative; height: 250px;';
 
     const tabButtons = [];
+    const chartInstances = [];
 
     charts.forEach((chart, idx) => {
       const tabBtn = document.createElement('button');
       tabBtn.textContent = chart.account;
-      tabBtn.style.cssText = 'padding: 8px 16px; border: 1px solid #ccc; background: ' + (idx === 0 ? '#e8f0fe' : '#fff') + '; cursor: pointer; border-radius: 4px; font-size: 14px;';
+      tabBtn.style.cssText = 'padding: 6px 12px; border: 1px solid #e8e6e3; background: ' + (idx === 0 ? '#e8f0fe' : '#fff') + '; cursor: pointer; border-radius: 20px; font-size: 13px; color: #202125;';
       tabBtn.onclick = () => showTab(idx);
       tabsContainer.appendChild(tabBtn);
       tabButtons.push(tabBtn);
@@ -141,34 +159,42 @@
       chartsContainer.appendChild(chartWrapper);
 
       if (typeof Chart !== 'undefined') {
-        new Chart(canvas, {
+        const chartInstance = new Chart(canvas, {
           type: 'line',
           data: {
             labels: chart.dates,
             datasets: [{
               label: 'Accumulated Amount',
               data: chart.amounts,
-              borderColor: '#4285f4',
-              backgroundColor: 'rgba(66, 133, 244, 0.1)',
+              borderColor: '#205441',
+              backgroundColor: 'rgba(32, 84, 65, 0.08)',
               stepped: true,
-              fill: false,
-              pointRadius: 5,
-              pointBackgroundColor: '#4285f4'
+              fill: true,
+              pointRadius: 4,
+              pointBackgroundColor: '#205441',
+              borderWidth: 2
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: false,
             scales: {
-              x: { title: { display: true, text: 'Date' } },
-              y: { title: { display: true, text: 'Accumulated Amount' } }
+              x: { 
+                title: { display: false },
+                grid: { display: false }
+              },
+              y: { 
+                title: { display: false },
+                grid: { color: '#f1f0ec' }
+              }
             },
             plugins: {
-              title: { display: true, text: 'Account: ' + chart.account, font: { size: 16 } },
               legend: { display: false }
             }
           }
         });
+        chartInstances.push(chartInstance);
       }
     });
 
@@ -178,14 +204,20 @@
     }
 
     showTab(0);
-    container.appendChild(tabsContainer);
-    container.appendChild(chartsContainer);
+    content.appendChild(tabsContainer);
+    content.appendChild(chartsContainer);
+    container.appendChild(content);
 
-    const target = document.querySelector('.dashboard, main, .content, #root');
-    if (target) {
-      target.prepend(container);
+    const viewContainer = document.querySelector('.current-cashflow-view-container');
+    if (viewContainer) {
+      viewContainer.appendChild(container);
     } else {
-      document.body.prepend(container);
+      const target = document.querySelector('.cashflow-view, .cashflow-container, .cashflow-app');
+      if (target) {
+        target.appendChild(container);
+      } else {
+        document.body.appendChild(container);
+      }
     }
   }
 
