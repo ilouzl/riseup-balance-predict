@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Riseup Cashflow Graph",
+  "version": "1.0",
+  "description": "Injects cashflow prediction graphs into riseup.co.il dashboard",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["*://*.riseup.co.il/*"],
+  "content_scripts": [{
+    "matches": ["*://*.riseup.co.il/*"],
+    "js": ["chart.umd.min.js", "chartjs-adapter-date-fns.bundle.min.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}
