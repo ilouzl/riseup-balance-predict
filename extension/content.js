@@ -1,3 +1,15 @@
+/**
+ * Riseup Cashflow Graph Extension
+ * 
+ * Riseup SPA Architecture Notes:
+ * - Riseup is a client-side SPA (React/Vue) that renders into #app
+ * - Initial HTML is empty: <div id="app"></div>
+ * - Content loads asynchronously after ~2-5 seconds via API calls
+ * - Main structure: #app > .responsive-page > .page-and-header
+ * - Feed containers have classes like: expandable-type-transactions, transactions-list
+ * - Use MutationObserver + setTimeout polling to wait for DOM to populate
+ * - Inject into responsive-page or transactions container (not body)
+ */
 (function() {
   const API_BASE = 'https://input.riseup.co.il/api';
 
@@ -208,17 +220,73 @@
     content.appendChild(chartsContainer);
     container.appendChild(content);
 
-    const viewContainer = document.querySelector('.current-cashflow-view-container');
-    if (viewContainer) {
-      viewContainer.appendChild(container);
-    } else {
-      const target = document.querySelector('.cashflow-view, .cashflow-container, .cashflow-app');
-      if (target) {
-        target.appendChild(container);
-      } else {
+    function findAndInjectContainer() {
+      const app = document.getElementById('app');
+      if (app && app.children.length > 0) {
+        const page = app.children[0];
+        
+        const feedSelectors = [
+          '[class*="expandable-type-transactions"]',
+          '[class*="transactions"]',
+          '[class*="feed"]',
+          '[class*="cashflow-app"]'
+        ];
+        
+        for (const sel of feedSelectors) {
+          const feed = page.querySelector(sel);
+          if (feed) {
+            feed.insertBefore(container, feed.firstChild);
+            return true;
+          }
+        }
+        
+        if (page && page.className && page.className.includes('responsive-page')) {
+          page.insertBefore(container, page.firstChild);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function tryInjectWithObserver() {
+      const injected = findAndInjectContainer();
+      if (!injected) {
+        const btn = document.createElement('button');
+        btn.id = 'riseup-graph-toggle';
+        btn.textContent = 'תזר מצב';
+        btn.style.cssText = 'position: fixed; bottom: 20px; right: 20px; z-index: 99999; padding: 12px 20px; background: #205441; color: #fff; border: none; border-radius: 25px; cursor: pointer; font-family: SimplerPro, system-ui, sans-serif; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+        
+        container.style.display = 'none';
         document.body.appendChild(container);
+        document.body.appendChild(btn);
+        
+        btn.onclick = () => {
+          container.style.display = container.style.display !== 'none' ? 'none' : 'block';
+        };
       }
     }
+
+const app = document.getElementById('app');
+    let checked = false;
+    function checkApp() {
+      if (!checked && app && app.children.length > 0) {
+        checked = true;
+        observer.disconnect();
+        tryInjectWithObserver();
+      }
+    }
+    
+    const observer = new MutationObserver(checkApp);
+    observer.observe(app || document.body, { childList: true, subtree: true });
+    
+    if (document.readyState === 'complete') {
+      checkApp();
+    } else {
+      window.addEventListener('load', checkApp);
+    }
+    setTimeout(checkApp, 2000);
+    setTimeout(checkApp, 5000);
+    setTimeout(checkApp, 10000);
   }
 
   async function init() {
