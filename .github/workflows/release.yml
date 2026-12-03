@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload to the stores when the secrets are configured
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  chrome:
+    name: Chrome package and Web Store
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate, build, and test
+        run: node --test scripts/pipeline.test.mjs
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/github-release.sh
+      - name: Upload to the Chrome Web Store
+        env:
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'false' && 'false' || 'true' }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: node scripts/cws-upload.mjs
+
+  safari:
+    name: Safari build and App Store
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Show the Xcode version
+        run: xcodebuild -version
+      - name: Build the extension files
+        run: node scripts/build.mjs
+      - name: Check the tag matches the manifest
+        run: bash scripts/check-tag.sh
+      - name: Compile without a developer account
+        run: bash scripts/safari-build-unsigned.sh
+      - name: Archive and upload when signing secrets exist
+        env:
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'false' && 'false' || 'true' }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          APPLE_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_MAC_INSTALLER_CERTIFICATE_P12_BASE64: ${{ secrets.APPLE_MAC_INSTALLER_CERTIFICATE_P12_BASE64 }}
+          APPLE_MAC_INSTALLER_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_MAC_INSTALLER_CERTIFICATE_PASSWORD }}
+        run: bash scripts/safari-upload.sh

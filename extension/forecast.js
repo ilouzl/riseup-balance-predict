@@ -1,5 +1,6 @@
 const API = 'https://input.riseup.co.il';
 const TOKEN_KEY = 'riseupPat';
+const ext = globalThis.ext;
 
 const gate = document.getElementById('gate');
 const graphCard = document.getElementById('graph');
@@ -43,33 +44,15 @@ function shortDate(iso) {
 }
 
 function extSend(message) {
-  return new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage(message, (response) => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve(response || {});
-    });
-  });
+  return ext.invoke(ext.runtime, 'sendMessage', message).then((response) => response || {});
 }
 
 function storageGet(key) {
-  return new Promise((resolve, reject) => {
-    chrome.storage.local.get(key, (stored) => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve((stored && stored[key]) || '');
-    });
-  });
+  return ext.invoke(ext.storage.local, 'get', key).then((stored) => (stored && stored[key]) || '');
 }
 
 function storageSet(token) {
-  return new Promise((resolve, reject) => {
-    chrome.storage.local.set({ [TOKEN_KEY]: token }, () => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve();
-    });
-  });
+  return ext.invoke(ext.storage.local, 'set', { [TOKEN_KEY]: token });
 }
 
 async function readToken() {
@@ -79,7 +62,7 @@ async function readToken() {
   } catch (err) {
     // The page can still read storage directly.
   }
-  if (!chrome.storage) return '';
+  if (!ext.storage) return '';
   return storageGet(TOKEN_KEY);
 }
 
@@ -88,7 +71,7 @@ async function saveToken(token) {
     const response = await extSend({ type: 'set-token', token });
     if (response && response.ok === false) throw new Error(response.error || 'האסימון לא נשמר.');
   } catch (err) {
-    if (!chrome.storage) throw err;
+    if (!ext.storage) throw err;
     await storageSet(token);
   }
   const saved = await readToken();
@@ -501,17 +484,11 @@ async function start(token) {
 
 async function clearToken() {
   try {
-    await extSend({ type: 'clear-token' });
+    const response = await extSend({ type: 'clear-token' });
+    if (response && response.ok === false) throw new Error(response.error || 'האסימון לא נמחק.');
   } catch (err) {
-    if (chrome.storage) {
-      await new Promise((resolve, reject) => {
-        chrome.storage.local.remove(TOKEN_KEY, () => {
-          const error = chrome.runtime.lastError;
-          if (error) reject(new Error(error.message));
-          else resolve();
-        });
-      });
-    }
+    if (!ext.storage) throw err;
+    await ext.invoke(ext.storage.local, 'remove', TOKEN_KEY);
   }
   if (chart) {
     chart.destroy();
