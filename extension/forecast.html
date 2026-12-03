@@ -89,7 +89,7 @@
     .tx-day[open] summary { font-weight: 700; }
     .down { color: var(--danger); }
     .up { color: var(--green); }
-    form { display: flex; gap: 8px; margin-top: 12px; }
+    form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     input {
       flex: 1;
       height: 44px;
@@ -137,6 +137,36 @@
     @keyframes spin { to { transform: rotate(1turn); } }
     .hidden { display: none; }
     .error { color: var(--danger); margin-top: 8px; }
+    .error.ok { color: var(--green); }
+    .guide { margin-bottom: 16px; }
+    .guide summary { font-size: 18px; }
+    .steps { margin: 10px 0 0; padding-inline-start: 1.25em; }
+    .steps li { margin: 0 0 12px; }
+    .guide a { color: #5d7afd; unicode-bidi: isolate; }
+    .guide bdi { unicode-bidi: isolate; }
+    .ltr-line { direction: ltr; unicode-bidi: isolate; text-align: right; overflow-wrap: anywhere; margin: 4px 0; }
+    .scopes { list-style: none; padding: 0; margin: 8px 0; }
+    .scopes li { display: flex; justify-content: flex-start; gap: 8px; margin: 0 0 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; direction: ltr; unicode-bidi: isolate; }
+    .en {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 14px;
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+    .privacy { margin-top: 8px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .button-ink {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .saved { margin-top: 8px; color: var(--muted); }
+    /* Mask the token without type=password, so the browser password manager does not store or sync it. */
+    #token { -webkit-text-security: disc; width: 100%; }
   </style>
 </head>
 <body>
@@ -144,13 +174,46 @@
     <h1>תחזית יתרה</h1>
     <p class="lede" id="range">תחזית יתרה לכל חשבון בנק, עד סוף חודש התזרים הבא.</p>
 
+    <details class="card guide" id="guide" open>
+      <summary>איך יוצרים אסימון</summary>
+      <p>המדריך המלא מתוחזק אצל RiseUp. כאן רק מה שהתוסף צריך.</p>
+      <p class="ltr-line" lang="en"><a href="https://github.com/riseup-oss/mcp/blob/master/docs/quickstart.md" target="_blank" rel="noopener noreferrer">quickstart</a> · <a href="https://github.com/riseup-oss/mcp/blob/master/docs/authentication.md" target="_blank" rel="noopener noreferrer">authentication</a></p>
+      <ol class="steps">
+        <li>
+          נכנסים לדף האסימונים כשמחוברים. יצירת אסימון דורשת את אותו אימות דו-שלבי כמו ההתחברות.
+          <p class="ltr-line"><a href="https://input.riseup.co.il/developer/tokens" target="_blank" rel="noopener noreferrer">https://input.riseup.co.il/developer/tokens</a></p>
+          <span class="en" lang="en">Open that page while logged in. Creating a token uses the same two-factor check as signing in.</span>
+        </li>
+        <li>
+          יוצרים אסימון חדש, נותנים שם, מסמנים את שתי ההרשאות, ואז מאשרים. אי אפשר להוסיף הרשאה לאסימון קיים. שם הכפתור במדריך: <bdi dir="ltr">Create new token</bdi>.
+          <ul class="scopes">
+            <li><span>יתרות בנק</span><code>balances:read</code></li>
+            <li><span>תקציב</span><code>budget:read</code></li>
+          </ul>
+          <span class="en" lang="en">Click Create new token, give it a label, select balances:read and budget:read, then confirm. Scopes can't be added later.</span>
+        </li>
+        <li>
+          מעתיקים מיד. האסימון מוצג פעם אחת, מתחיל ב־<code>riseup_pat_</code>, ותקף 30 יום. לביטול מוצאים אותו לפי השם באותו דף. שם הכפתור: <bdi dir="ltr">Revoke</bdi>.
+          <span class="en" lang="en">Copy it immediately. It is shown only once, starts with riseup_pat_, and expires after 30 days. Revoke it on that page by its label.</span>
+        </li>
+      </ol>
+      <p class="privacy">האסימון נשמר רק במכשיר הזה (אחסון מקומי), לא מסונכרן, ולא נשלח לשום שרת מלבד RiseUp. בדיקה קוראת רק את היתרות הנוכחיות, בלי להציג אותן ובלי לשמור. התחזית נטענת בשמירה, ודורשת גם הרשאת תקציב.</p>
+      <p class="en" lang="en">The token stays in local storage on this device. It is not synced and is sent only to RiseUp. Test reads current balances, does not show them, and does not save. Saving loads the forecast, which also needs the budget scope.</p>
+    </details>
+
     <section class="card" id="gate">
-      <p>כדי להציג את התחזית צריך אסימון של Riseup עם הרשאות יתרות ותקציב. האסימון נשמר רק בדפדפן הזה.</p>
-      <form id="token-form">
-        <input id="token" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="riseup_pat_...">
-        <button id="save-token" type="button">שמירה</button>
+      <p>מדביקים את האסימון כאן. הוא מוסתר בשדה.</p>
+      <p class="en" lang="en">Paste the token here. The field masks it.</p>
+      <form id="token-form" method="post" action="#" autocomplete="off">
+        <input id="token" type="text" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="riseup_pat_..." aria-label="אסימון RiseUp">
+        <div class="actions">
+          <button id="test-token" class="button-ink" type="button" title="Test">בדיקה</button>
+          <button id="save-token" type="button" title="Save">שמירה</button>
+          <button id="clear-token-gate" class="button-quiet" type="button" title="Remove">מחיקה</button>
+        </div>
       </form>
-      <p class="error" id="gate-error"></p>
+      <p class="saved" id="token-saved"></p>
+      <p class="error" id="gate-error" role="status"></p>
     </section>
 
     <section class="card hidden" id="graph">
@@ -168,7 +231,7 @@
         <div id="day-list"></div>
       </details>
       <p class="note" id="note"></p>
-      <button id="clear-token" class="button-quiet" type="button">מחיקת האסימון</button>
+      <button id="clear-token" class="button-quiet" type="button" title="Remove">מחיקת האסימון</button>
     </section>
   </main>
   <div id="loading" class="loading hidden" aria-live="polite">

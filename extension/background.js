@@ -3,6 +3,17 @@ importScripts('ext-api.js');
 const ext = globalThis.ext;
 const TOKEN_KEY = 'riseupPat';
 
+function normalizeStoredToken(value) {
+  if (typeof value !== 'string') return '';
+  let token = value.trim();
+  if (token.startsWith('RISEUP_PAT=')) token = token.slice('RISEUP_PAT='.length).trim();
+  if ((token.startsWith('"') && token.endsWith('"')) || (token.startsWith("'") && token.endsWith("'"))) {
+    token = token.slice(1, -1).trim();
+  }
+  if (!token.startsWith('riseup_pat_')) return '';
+  return token;
+}
+
 async function openForecast() {
   const url = ext.runtime.getURL('forecast.html');
   try {
@@ -49,7 +60,12 @@ ext.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.type === 'set-token') {
-    return reply(sendResponse, ext.invoke(ext.storage.local, 'set', { [TOKEN_KEY]: message.token }).then(() => ({
+    const token = normalizeStoredToken(message.token);
+    if (!token) {
+      sendResponse({ ok: false, error: 'האסימון צריך להתחיל ב-riseup_pat_.' });
+      return;
+    }
+    return reply(sendResponse, ext.invoke(ext.storage.local, 'set', { [TOKEN_KEY]: token }).then(() => ({
       ok: true,
       error: ''
     })));
