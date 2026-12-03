@@ -35,7 +35,14 @@
     node.type = 'button';
     node.textContent = 'תחזית יתרה';
     node.addEventListener('click', () => {
-      chrome.runtime.sendMessage({ type: 'open-forecast' });
+      // Safari's standard namespace is `browser` (promises). Chrome's is `chrome`.
+      const message = { type: 'open-forecast' };
+      if (typeof browser !== 'undefined' && browser.runtime) {
+        const pending = browser.runtime.sendMessage(message);
+        if (pending && typeof pending.then === 'function') pending.catch(() => {});
+        return;
+      }
+      chrome.runtime.sendMessage(message, () => { void chrome.runtime.lastError; });
     });
     document.body.appendChild(node);
   }
