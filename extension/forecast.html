@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תחזית יתרה</title>
+  <style>
+    :root {
+      --ink: #202125;
+      --muted: #8e8c8c;
+      --line: #e8e6e3;
+      --paper: #f9f7ed;
+      --green: #00c070;
+      --wash: #e8f4ba;
+      --danger: #ff653f;
+    }
+    * { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      /* SimplerPro is Riseup's commercial font. It is not bundled here. */
+      font: 16px/1.45 "Arial Hebrew", Arial, sans-serif;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Arial Hebrew", Arial, sans-serif;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 700;
+    }
+    p { margin: 0; }
+    .lede { color: var(--muted); margin-bottom: 16px; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      outline: 1px solid var(--line);
+      box-shadow: 0 4px 12px 0 hsla(216, 4%, 74%, 0.251);
+      padding: 20px 24px 16px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 16px; }
+    select {
+      min-width: 180px;
+      height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 19px;
+      background: var(--wash);
+      color: var(--ink);
+      font: 700 16px/20px "Arial Hebrew", Arial, sans-serif;
+    }
+    .stats { display: flex; gap: 18px; }
+    .stat span { display: block; color: var(--muted); font-size: 16px; }
+    .amount {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .chart { position: relative; height: 320px; direction: ltr; }
+    .note { margin-top: 10px; color: var(--muted); font-size: 16px; }
+    .day-panel { margin-top: 14px; height: 148px; overflow: auto; }
+    .day-panel h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .day-panel ul, .tx-day ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .day-panel li, .tx-day li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+    .tag { color: var(--muted); font-size: 16px; }
+    details { margin-top: 14px; }
+    summary { cursor: pointer; font-size: 16px; font-weight: 700; }
+    .tx-day { border-top: 1px solid var(--line); }
+    .tx-day.is-active summary { background: var(--wash); border-radius: 10px; font-weight: 700; }
+    .tx-day[open] summary { font-weight: 700; }
+    .down { color: var(--danger); }
+    .up { color: var(--green); }
+    form { display: flex; gap: 8px; margin-top: 12px; }
+    input {
+      flex: 1;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0 12px;
+      direction: ltr;
+      text-align: left;
+      font: 16px ui-monospace, monospace;
+    }
+    button {
+      height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 14px;
+      background: #5d7afd;
+      color: #fff;
+      font: 700 16px "Arial Hebrew", Arial, sans-serif;
+      cursor: pointer;
+    }
+    .button-quiet {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .loading {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(249, 247, 237, 0.86);
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #e8e6e3;
+      border-bottom-color: #5d7afd;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    .hidden { display: none; }
+    .error { color: var(--danger); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>תחזית יתרה</h1>
+    <p class="lede" id="range">תחזית יתרה לכל חשבון בנק, עד סוף חודש התזרים הבא.</p>
+
+    <section class="card" id="gate">
+      <p>כדי להציג את התחזית צריך אסימון של Riseup עם הרשאות יתרות ותקציב. האסימון נשמר רק בדפדפן הזה.</p>
+      <form id="token-form">
+        <input id="token" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="riseup_pat_...">
+        <button id="save-token" type="button">שמירה</button>
+      </form>
+      <p class="error" id="gate-error"></p>
+    </section>
+
+    <section class="card hidden" id="graph">
+      <div class="toolbar">
+        <label>
+          חשבון
+          <select id="account"></select>
+        </label>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="chart"><canvas id="chart"></canvas></div>
+      <div class="day-panel" id="day-panel"></div>
+      <details id="tx-list">
+        <summary id="tx-summary">עסקאות</summary>
+        <div id="day-list"></div>
+      </details>
+      <p class="note" id="note"></p>
+      <button id="clear-token" class="button-quiet" type="button">מחיקת האסימון</button>
+    </section>
+  </main>
+  <div id="loading" class="loading hidden" aria-live="polite">
+    <div class="spinner"></div>
+    <p id="loading-text">טוען את התחזית…</p>
+  </div>
+  <script src="chart.umd.min.js"></script>
+  <script src="forecast.js"></script>
+</body>
+</html>

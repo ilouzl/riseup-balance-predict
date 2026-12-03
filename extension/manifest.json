@@ -1,13 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Riseup Cashflow Graph",
-  "version": "1.0",
-  "description": "Injects cashflow prediction graphs into riseup.co.il dashboard",
-  "permissions": ["activeTab", "scripting"],
-  "host_permissions": ["*://*.riseup.co.il/*", "*://*.input.riseup.co.il/*"],
+  "version": "1.6",
+  "description": "Adds a cashflow button that opens a predicted balance graph",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["*://*.riseup.co.il/*", "*://input.riseup.co.il/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [{
-    "matches": ["*://*.riseup.co.il/*", "*://*.input.riseup.co.il/*"],
-    "js": ["chart.umd.min.js", "chartjs-adapter-date-fns.bundle.min.js", "content.js"],
+    "matches": ["*://*.riseup.co.il/*", "*://input.riseup.co.il/*"],
+    "js": ["content.js"],
+    "all_frames": true,
     "run_at": "document_idle"
   }]
 }
