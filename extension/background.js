@@ -1,46 +1,50 @@
-const TOKEN_KEY = 'riseupPat';
+importScripts('ext-api.js');
 
-function openForecast() {
-  const url = chrome.runtime.getURL('forecast.html');
-  chrome.tabs.query({ url }, (tabs) => {
-    const existing = tabs && tabs[0];
-    if (existing) {
-      chrome.tabs.update(existing.id, { active: true });
-      if (existing.windowId != null) chrome.windows.update(existing.windowId, { focused: true });
-      return;
-    }
-    chrome.tabs.create({ url });
-  });
+const TOKEN_KEY = 'riseupPat';
+const ext = globalThis.riseupExt;
+
+function normalizeStoredToken(value) {
+  const token = ext.normalizeToken(value);
+  if (!token.startsWith('riseup_pat_')) return '';
+  return token;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message) return;
+async function openForecast() {
+  const url = ext.getURL('forecast.html');
+  const tabs = await ext.tabsQuery({ url });
+  const existing = tabs && tabs[0];
+  if (existing) {
+    await ext.tabsUpdate(existing.id, { active: true });
+    if (existing.windowId != null) await ext.windowsUpdate(existing.windowId, { focused: true });
+    return;
+  }
+  await ext.tabsCreate({ url });
+}
+
+ext.addMessageListener(async (message) => {
+  if (!message || typeof message !== 'object') return {};
 
   if (message.type === 'open-forecast') {
-    openForecast();
-    return;
+    await openForecast();
+    return {};
   }
 
   if (message.type === 'get-token') {
-    chrome.storage.local.get(TOKEN_KEY, (data) => {
-      sendResponse({ token: (data && data[TOKEN_KEY]) || '' });
-    });
-    return true;
+    const data = await ext.storageLocalGet(TOKEN_KEY);
+    return { token: (data && data[TOKEN_KEY]) || '' };
   }
 
   if (message.type === 'set-token') {
-    chrome.storage.local.set({ [TOKEN_KEY]: message.token }, () => {
-      const err = chrome.runtime.lastError;
-      sendResponse({ ok: !err, error: err ? err.message : '' });
-    });
-    return true;
+    const token = normalizeStoredToken(message.token);
+    if (!token) return { ok: false, error: 'האסימון צריך להתחיל ב-riseup_pat_.' };
+    await ext.storageLocalSet({ [TOKEN_KEY]: token });
+    return { ok: true, error: '' };
   }
 
   if (message.type === 'clear-token') {
-    chrome.storage.local.remove(TOKEN_KEY, () => {
-      const err = chrome.runtime.lastError;
-      sendResponse({ ok: !err, error: err ? err.message : '' });
-    });
-    return true;
+    await ext.storageLocalRemove(TOKEN_KEY);
+    return { ok: true, error: '' };
   }
+
+  return {};
 });

@@ -1,4 +1,4 @@
-const API = 'https://input.riseup.co.il';
+const API_ORIGIN = 'https://input.riseup.co.il';
 const TOKEN_KEY = 'riseupPat';
 
 const gate = document.getElementById('gate');
@@ -42,77 +42,109 @@ function shortDate(iso) {
   return day + ' ' + months[month - 1];
 }
 
-function extSend(message) {
-  return new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage(message, (response) => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve(response || {});
-    });
-  });
-}
-
-function storageGet(key) {
-  return new Promise((resolve, reject) => {
-    chrome.storage.local.get(key, (stored) => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve((stored && stored[key]) || '');
-    });
-  });
-}
-
-function storageSet(token) {
-  return new Promise((resolve, reject) => {
-    chrome.storage.local.set({ [TOKEN_KEY]: token }, () => {
-      const err = chrome.runtime.lastError;
-      if (err) reject(new Error(err.message));
-      else resolve();
-    });
-  });
+function extApi() {
+  if (!globalThis.riseupExt) throw new Error('פותחים את הדף מתוך התוסף.');
+  return globalThis.riseupExt;
 }
 
 async function readToken() {
   try {
-    const response = await extSend({ type: 'get-token' });
-    if (response.token) return response.token;
+    const response = await extApi().sendMessage({ type: 'get-token' });
+    if (response && response.token) return response.token;
   } catch (err) {
     // The page can still read storage directly.
   }
-  if (!chrome.storage) return '';
-  return storageGet(TOKEN_KEY);
+  try {
+    const stored = await extApi().storageLocalGet(TOKEN_KEY);
+    return (stored && stored[TOKEN_KEY]) || '';
+  } catch (err) {
+    return '';
+  }
 }
 
 async function saveToken(token) {
   try {
-    const response = await extSend({ type: 'set-token', token });
+    const response = await extApi().sendMessage({ type: 'set-token', token });
     if (response && response.ok === false) throw new Error(response.error || 'האסימון לא נשמר.');
   } catch (err) {
-    if (!chrome.storage) throw err;
-    await storageSet(token);
+    const message = err && err.message ? err.message : '';
+    if (message === 'האסימון צריך להתחיל ב-riseup_pat_.' || message === 'האסימון לא נשמר.') throw new Error(message);
+    try {
+      await extApi().storageLocalSet({ [TOKEN_KEY]: token });
+    } catch (storeErr) {
+      throw new Error('האסימון לא נשמר.');
+    }
   }
   const saved = await readToken();
   if (saved !== token) throw new Error('האסימון לא נשמר.');
 }
 
 function normalizeToken(value) {
-  return value.trim().replace(/^['"]|['"]$/g, '').replace(/^RISEUP_PAT=/, '');
+  return extApi().normalizeToken(value);
 }
 
 function isAuthError(err) {
-  return /401|rejected|נדחה|not stored/i.test(err.message || '');
+  return /401|403|rejected|נדחה|הרשאה|not stored/i.test(err.message || '');
+}
+
+function setGuideOpen(open) {
+  const guide = document.getElementById('guide');
+  if (guide) guide.open = open;
+}
+
+function setGateMessage(text, ok) {
+  gateError.textContent = text || '';
+  gateError.classList.toggle('ok', !!ok);
+}
+
+async function refreshSavedHint() {
+  const hint = document.getElementById('token-saved');
+  if (!hint) return;
+  let saved = '';
+  try { saved = await readToken(); } catch (err) { saved = ''; }
+  hint.textContent = saved
+    ? 'אסימון שמור במכשיר הזה. השדה נשאר ריק כדי לא להציג אותו.'
+    : '';
+}
+
+function setTokenButtonsDisabled(disabled) {
+  ['test-token', 'save-token', 'clear-token-gate', 'clear-token'].forEach(id => {
+    const node = document.getElementById(id);
+    if (node) node.disabled = disabled;
+  });
 }
 
 async function apiGet(token, path) {
-  const response = await fetch(API + path, {
-    headers: {
-      Authorization: 'Bearer ' + token,
-      Accept: 'application/json'
-    }
-  });
+  if (typeof token !== 'string' || !token.startsWith('riseup_pat_')) {
+    throw new Error('האסימון צריך להתחיל ב-riseup_pat_.');
+  }
+  const url = new URL(path, API_ORIGIN);
+  if (url.origin !== API_ORIGIN) throw new Error('הקריאה נעצרה.');
+  let response;
+  try {
+    response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/json'
+      }
+    });
+  } catch (err) {
+    throw new Error('לא הצלחנו להגיע ל-RiseUp.');
+  }
   const text = await response.text();
   let body = null;
-  try { body = text ? JSON.parse(text) : null; } catch (err) { body = { detail: text.slice(0, 180) }; }
+  try { body = text ? JSON.parse(text) : null; } catch (err) { body = null; }
+  if (response.status === 403) {
+    const detail = extApi().scopeDetail(body);
+    throw new Error('לאסימון חסרה הרשאה.' + detail + ' יוצרים אסימון חדש עם יתרות בנק (balances:read) וגם תקציב (budget:read).');
+  }
+  if (response.status === 429) {
+    const wait = body && Number.isFinite(Number(body.retryAfterSeconds))
+      ? Math.max(0, Math.min(3600, Math.round(Number(body.retryAfterSeconds))))
+      : null;
+    throw new Error(wait == null ? 'יותר מדי בקשות. נסו שוב בעוד רגע.' : 'יותר מדי בקשות. נסו שוב בעוד ' + wait + ' שניות.');
+  }
   return { status: response.status, body };
 }
 
@@ -200,6 +232,7 @@ function selectedAccount() {
 
 function showGraph(forecast) {
   accounts = forecast.accounts;
+  setGuideOpen(false);
   gate.classList.add('hidden');
   graphCard.classList.remove('hidden');
   range.textContent = 'עד ' + shortDate(forecast.date) + '. רק חיובים ידועים והוצאות קבועות חזויות.';
@@ -494,24 +527,24 @@ function paint() {
 }
 
 async function start(token) {
-  gateError.textContent = '';
+  setGateMessage('', false);
   const forecast = await loadForecast(token);
   showGraph(forecast);
 }
 
+async function tokenFromFieldOrStorage() {
+  const typed = normalizeToken(tokenInput.value);
+  if (typed) return { token: typed, source: 'field' };
+  const stored = await readToken();
+  if (stored) return { token: stored, source: 'stored' };
+  return { token: '', source: '' };
+}
+
 async function clearToken() {
   try {
-    await extSend({ type: 'clear-token' });
+    await extApi().sendMessage({ type: 'clear-token' });
   } catch (err) {
-    if (chrome.storage) {
-      await new Promise((resolve, reject) => {
-        chrome.storage.local.remove(TOKEN_KEY, () => {
-          const error = chrome.runtime.lastError;
-          if (error) reject(new Error(error.message));
-          else resolve();
-        });
-      });
-    }
+    await extApi().storageLocalRemove(TOKEN_KEY);
   }
   if (chart) {
     chart.destroy();
@@ -521,13 +554,16 @@ async function clearToken() {
   tokenInput.value = '';
   graphCard.classList.add('hidden');
   gate.classList.remove('hidden');
-  gateError.textContent = 'האסימון נמחק.';
+  setGuideOpen(true);
+  setGateMessage('האסימון נמחק.', false);
+  await refreshSavedHint();
 }
 
 function showAuthGate(message) {
+  setGuideOpen(true);
   gate.classList.remove('hidden');
   graphCard.classList.add('hidden');
-  gateError.textContent = message || '';
+  setGateMessage(message || '', false);
 }
 
 tokenForm.addEventListener('submit', (event) => {
@@ -535,37 +571,75 @@ tokenForm.addEventListener('submit', (event) => {
   document.getElementById('save-token').click();
 });
 
-document.getElementById('save-token').addEventListener('click', async () => {
-  const token = normalizeToken(tokenInput.value);
-  tokenInput.value = token;
-  if (!token.startsWith('riseup_pat_')) {
-    gateError.textContent = 'האסימון צריך להתחיל ב-riseup_pat_.';
+document.getElementById('test-token').addEventListener('click', async () => {
+  setGateMessage('', false);
+  let picked;
+  try {
+    picked = await tokenFromFieldOrStorage();
+  } catch (err) {
+    setGateMessage(err.message || 'הבדיקה נכשלה.', false);
     return;
   }
-  const button = document.getElementById('save-token');
-  button.disabled = true;
+  if (!picked.token.startsWith('riseup_pat_')) {
+    setGateMessage('האסימון צריך להתחיל ב-riseup_pat_.', false);
+    return;
+  }
+  setTokenButtonsDisabled(true);
+  showLoading('בודק את האסימון…');
+  await paint();
+  try {
+    const result = await apiGet(picked.token, '/api/external/balances/current');
+    if (result.status === 401) throw new Error('האסימון נדחה. צריך ליצור אסימון חדש.');
+    if (result.status !== 200) throw new Error('הבדיקה נכשלה.');
+    setGateMessage(picked.source === 'stored'
+      ? 'האסימון השמור התקבל לקריאת יתרות. הבדיקה לא מציגה אותן.'
+      : 'האסימון התקבל לקריאת יתרות. הוא עדיין לא נשמר — לחצו שמירה. הבדיקה לא מציגה יתרות.', true);
+  } catch (err) {
+    setGateMessage(err.message || 'הבדיקה נכשלה.', false);
+  } finally {
+    hideLoading();
+    setTokenButtonsDisabled(false);
+  }
+});
+
+document.getElementById('save-token').addEventListener('click', async () => {
+  const token = normalizeToken(tokenInput.value);
+  if (!token.startsWith('riseup_pat_')) {
+    setGateMessage('האסימון צריך להתחיל ב-riseup_pat_.', false);
+    return;
+  }
+  setTokenButtonsDisabled(true);
   showLoading('שומר את האסימון…');
   await paint();
   try {
     await saveToken(token);
+    tokenInput.value = '';
     showLoading('האסימון נשמר. טוען את התחזית…');
     await paint();
     await start(token);
+    await refreshSavedHint();
   } catch (err) {
-    gateError.textContent = err.message || 'האסימון לא נשמר.';
+    setGateMessage(err.message || 'האסימון לא נשמר.', false);
   } finally {
     hideLoading();
-    button.disabled = false;
+    setTokenButtonsDisabled(false);
   }
 });
 
-document.getElementById('clear-token').addEventListener('click', () => {
+function onClearClick() {
+  setTokenButtonsDisabled(true);
   clearToken().catch(err => {
-    gateError.textContent = err.message || 'האסימון לא נמחק.';
+    setGateMessage(err.message || 'האסימון לא נמחק.', false);
+  }).finally(() => {
+    setTokenButtonsDisabled(false);
   });
-});
+}
+
+document.getElementById('clear-token').addEventListener('click', onClearClick);
+document.getElementById('clear-token-gate').addEventListener('click', onClearClick);
 
 readToken().then(async token => {
+  await refreshSavedHint();
   if (!token) return;
   gate.classList.add('hidden');
   showLoading('טוען את התחזית…');
@@ -583,5 +657,5 @@ readToken().then(async token => {
     hideLoading();
   }
 }).catch(err => {
-  gateError.textContent = err.message || 'לא הצלחנו לקרוא את האסימון השמור.';
+  setGateMessage(err.message || 'לא הצלחנו לקרוא את האסימון השמור.', false);
 });

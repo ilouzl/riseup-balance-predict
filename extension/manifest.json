@@ -5,6 +5,10 @@
   "description": "Adds a cashflow button that opens a predicted balance graph",
   "permissions": ["storage", "tabs"],
   "host_permissions": ["*://*.riseup.co.il/*", "*://input.riseup.co.il/*"],
+  "options_ui": {
+    "page": "forecast.html",
+    "open_in_tab": true
+  },
   "background": {
     "service_worker": "background.js"
   },
