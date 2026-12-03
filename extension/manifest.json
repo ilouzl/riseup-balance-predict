@@ -3,6 +3,15 @@
   "name": "Riseup Cashflow Graph",
   "version": "1.6",
   "description": "Adds a cashflow button that opens a predicted balance graph",
+  "homepage_url": "https://github.com/ilouzl/riseup-balance-predict",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png",
+    "256": "icons/icon-256.png",
+    "512": "icons/icon-512.png"
+  },
   "permissions": ["storage", "tabs"],
   "host_permissions": ["*://*.riseup.co.il/*", "*://input.riseup.co.il/*"],
   "background": {
@@ -10,7 +19,7 @@
   },
   "content_scripts": [{
     "matches": ["*://*.riseup.co.il/*", "*://input.riseup.co.il/*"],
-    "js": ["content.js"],
+    "js": ["ext-api.js", "content.js"],
     "all_frames": true,
     "run_at": "document_idle"
   }]

@@ -1,0 +1,3 @@
+// Generated from extension/manifest.json by scripts/build.mjs. Do not edit by hand.
+MARKETING_VERSION = 1.6
+CURRENT_PROJECT_VERSION = 1060000
