@@ -147,6 +147,7 @@ function checkProject() {
   }
   const info = readFileSync(path.join(root, 'safari', 'Extension', 'Info.plist'), 'utf8');
   if (!info.includes('com.apple.Safari.web-extension')) fail('Safari extension Info.plist is missing the web-extension point');
+  if (!info.includes('$(PRODUCT_BUNDLE_IDENTIFIER)')) fail('Safari extension Info.plist must set CFBundleIdentifier from PRODUCT_BUNDLE_IDENTIFIER');
   for (const script of ['scripts/safari-build-unsigned.sh', 'scripts/safari-upload.sh', 'scripts/github-release.sh', 'scripts/check-tag.sh', 'safari/scripts/copy-web-resources.sh']) {
     const result = spawnSync('bash', ['-n', path.join(root, script)], { encoding: 'utf8' });
     if (result.status !== 0) fail(`Shell syntax error in ${script}: ${result.stderr.trim()}`);
