@@ -35,7 +35,8 @@
     node.type = 'button';
     node.textContent = 'תחזית יתרה';
     node.addEventListener('click', () => {
-      chrome.runtime.sendMessage({ type: 'open-forecast' });
+      const ext = globalThis.ext;
+      ext.invoke(ext.runtime, 'sendMessage', { type: 'open-forecast' }).catch(() => {});
     });
     document.body.appendChild(node);
   }

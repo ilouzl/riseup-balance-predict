@@ -1,0 +1,740 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E10000000000000000000061 /* RiseupCashflowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000051 /* RiseupCashflowApp.swift */; };
+		E10000000000000000000062 /* EnableInstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000053 /* EnableInstructionsView.swift */; };
+		E10000000000000000000063 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000058 /* Assets.xcassets */; };
+		E10000000000000000000064 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005A /* PrivacyInfo.xcprivacy */; };
+		E10000000000000000000065 /* RiseupCashflowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000052 /* RiseupCashflowApp.swift */; };
+		E10000000000000000000066 /* EnableInstructionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000053 /* EnableInstructionsView.swift */; };
+		E10000000000000000000067 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000059 /* Assets.xcassets */; };
+		E10000000000000000000068 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005A /* PrivacyInfo.xcprivacy */; };
+		E10000000000000000000069 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000054 /* SafariWebExtensionHandler.swift */; };
+		E1000000000000000000006A /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005C /* SafariServices.framework */; };
+		E1000000000000000000006B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005A /* PrivacyInfo.xcprivacy */; };
+		E1000000000000000000006C /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000054 /* SafariWebExtensionHandler.swift */; };
+		E1000000000000000000006D /* SafariServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005C /* SafariServices.framework */; };
+		E1000000000000000000006E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000005A /* PrivacyInfo.xcprivacy */; };
+		E1000000000000000000006F /* RiseupCashflowExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E10000000000000000000031 /* RiseupCashflowExtension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E10000000000000000000070 /* RiseupCashflowExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E10000000000000000000041 /* RiseupCashflowExtension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E100000000000000000000A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000030;
+			remoteInfo = "RiseupCashflowExtension-macOS";
+		};
+		E100000000000000000000A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000040;
+			remoteInfo = "RiseupCashflowExtension-iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E10000000000000000000084 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E1000000000000000000006F /* RiseupCashflowExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000088 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E10000000000000000000070 /* RiseupCashflowExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		E10000000000000000000011 /* RiseupCashflow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RiseupCashflow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E10000000000000000000021 /* RiseupCashflow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RiseupCashflow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E10000000000000000000031 /* RiseupCashflowExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RiseupCashflowExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E10000000000000000000041 /* RiseupCashflowExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RiseupCashflowExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E10000000000000000000051 /* RiseupCashflowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiseupCashflowApp.swift; sourceTree = "<group>"; };
+		E10000000000000000000052 /* RiseupCashflowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiseupCashflowApp.swift; sourceTree = "<group>"; };
+		E10000000000000000000053 /* EnableInstructionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnableInstructionsView.swift; sourceTree = "<group>"; };
+		E10000000000000000000054 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		E10000000000000000000055 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E10000000000000000000056 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
+		E10000000000000000000057 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
+		E10000000000000000000058 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E10000000000000000000059 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E1000000000000000000005A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E1000000000000000000005B /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
+		E1000000000000000000005C /* SafariServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SafariServices.framework; path = System/Library/Frameworks/SafariServices.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E10000000000000000000082 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000086 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1000000000000000000008A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000006A /* SafariServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1000000000000000000008E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000006D /* SafariServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E100000000000000000000B1 = {
+			isa = PBXGroup;
+			children = (
+				E100000000000000000000B3 /* macOS */,
+				E100000000000000000000B4 /* iOS */,
+				E100000000000000000000B5 /* Extension */,
+				E100000000000000000000B6 /* Shared */,
+				E1000000000000000000005B /* Version.xcconfig */,
+				E100000000000000000000B7 /* Frameworks */,
+				E100000000000000000000B2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000011 /* RiseupCashflow.app */,
+				E10000000000000000000031 /* RiseupCashflowExtension.appex */,
+				E10000000000000000000021 /* RiseupCashflow.app */,
+				E10000000000000000000041 /* RiseupCashflowExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B3 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000051 /* RiseupCashflowApp.swift */,
+				E10000000000000000000058 /* Assets.xcassets */,
+				E10000000000000000000057 /* macOS.entitlements */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000052 /* RiseupCashflowApp.swift */,
+				E10000000000000000000059 /* Assets.xcassets */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B5 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000054 /* SafariWebExtensionHandler.swift */,
+				E10000000000000000000055 /* Info.plist */,
+				E10000000000000000000056 /* macOS.entitlements */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B6 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E10000000000000000000053 /* EnableInstructionsView.swift */,
+				E1000000000000000000005A /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E100000000000000000000B7 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E1000000000000000000005C /* SafariServices.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000010 /* RiseupCashflow-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E100000000000000000000D0 /* Build configuration list for PBXNativeTarget "RiseupCashflow-macOS" */;
+			buildPhases = (
+				E10000000000000000000081 /* Sources */,
+				E10000000000000000000082 /* Frameworks */,
+				E10000000000000000000083 /* Resources */,
+				E10000000000000000000084 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E100000000000000000000A2 /* PBXTargetDependency */,
+			);
+			name = "RiseupCashflow-macOS";
+			productName = RiseupCashflow;
+			productReference = E10000000000000000000011 /* RiseupCashflow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000000000000000000020 /* RiseupCashflow-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E100000000000000000000E0 /* Build configuration list for PBXNativeTarget "RiseupCashflow-iOS" */;
+			buildPhases = (
+				E10000000000000000000085 /* Sources */,
+				E10000000000000000000086 /* Frameworks */,
+				E10000000000000000000087 /* Resources */,
+				E10000000000000000000088 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E100000000000000000000A4 /* PBXTargetDependency */,
+			);
+			name = "RiseupCashflow-iOS";
+			productName = RiseupCashflow;
+			productReference = E10000000000000000000021 /* RiseupCashflow.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000000000000000000030 /* RiseupCashflowExtension-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E100000000000000000000F0 /* Build configuration list for PBXNativeTarget "RiseupCashflowExtension-macOS" */;
+			buildPhases = (
+				E10000000000000000000089 /* Sources */,
+				E1000000000000000000008A /* Frameworks */,
+				E1000000000000000000008B /* Resources */,
+				E1000000000000000000008C /* Copy web extension resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RiseupCashflowExtension-macOS";
+			productName = RiseupCashflowExtension;
+			productReference = E10000000000000000000031 /* RiseupCashflowExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E10000000000000000000040 /* RiseupCashflowExtension-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E10000000000000000000093 /* Build configuration list for PBXNativeTarget "RiseupCashflowExtension-iOS" */;
+			buildPhases = (
+				E1000000000000000000008D /* Sources */,
+				E1000000000000000000008E /* Frameworks */,
+				E1000000000000000000008F /* Resources */,
+				E10000000000000000000090 /* Copy web extension resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "RiseupCashflowExtension-iOS";
+			productName = RiseupCashflowExtension;
+			productReference = E10000000000000000000041 /* RiseupCashflowExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				ORGANIZATIONNAME = ilouzl;
+				TargetAttributes = {
+					E10000000000000000000010 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E10000000000000000000020 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E10000000000000000000030 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E10000000000000000000040 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = E100000000000000000000C0 /* Build configuration list for PBXProject "RiseupCashflow" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E100000000000000000000B1;
+			productRefGroup = E100000000000000000000B2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000010 /* RiseupCashflow-macOS */,
+				E10000000000000000000030 /* RiseupCashflowExtension-macOS */,
+				E10000000000000000000020 /* RiseupCashflow-iOS */,
+				E10000000000000000000040 /* RiseupCashflowExtension-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E10000000000000000000083 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000063 /* Assets.xcassets in Resources */,
+				E10000000000000000000064 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000087 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000067 /* Assets.xcassets in Resources */,
+				E10000000000000000000068 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1000000000000000000008B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000006B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1000000000000000000008F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000006E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E1000000000000000000008C /* Copy web extension resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy web extension resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"${PROJECT_DIR}/scripts/copy-web-resources.sh\"\n";
+		};
+		E10000000000000000000090 /* Copy web extension resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy web extension resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"${PROJECT_DIR}/scripts/copy-web-resources.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E10000000000000000000081 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000061 /* RiseupCashflowApp.swift in Sources */,
+				E10000000000000000000062 /* EnableInstructionsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000085 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000065 /* RiseupCashflowApp.swift in Sources */,
+				E10000000000000000000066 /* EnableInstructionsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E10000000000000000000089 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000069 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1000000000000000000008D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000006C /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E100000000000000000000A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000030 /* RiseupCashflowExtension-macOS */;
+			targetProxy = E100000000000000000000A1 /* PBXContainerItemProxy */;
+		};
+		E100000000000000000000A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000040 /* RiseupCashflowExtension-iOS */;
+			targetProxy = E100000000000000000000A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E100000000000000000000C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_NS_ASSERTIONS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E100000000000000000000C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E100000000000000000000D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Riseup Cashflow";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow;
+				PRODUCT_NAME = RiseupCashflow;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		E100000000000000000000D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Riseup Cashflow";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow;
+				PRODUCT_NAME = RiseupCashflow;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		E100000000000000000000E1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Riseup Cashflow";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.ios;
+				PRODUCT_NAME = RiseupCashflow;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E100000000000000000000E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Riseup Cashflow";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.ios;
+				PRODUCT_NAME = RiseupCashflow;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E100000000000000000000F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/macOS.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.extension;
+				PRODUCT_MODULE_NAME = RiseupCashflowMacExtension;
+				PRODUCT_NAME = RiseupCashflowExtension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		E100000000000000000000F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/macOS.entitlements;
+				ENABLE_HARDENED_RUNTIME = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.extension;
+				PRODUCT_MODULE_NAME = RiseupCashflowMacExtension;
+				PRODUCT_NAME = RiseupCashflowExtension;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		E10000000000000000000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.ios.extension;
+				PRODUCT_MODULE_NAME = RiseupCashflowIOSExtension;
+				PRODUCT_NAME = RiseupCashflowExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E10000000000000000000092 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000005B /* Version.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ilouzl.riseup-cashflow.ios.extension;
+				PRODUCT_MODULE_NAME = RiseupCashflowIOSExtension;
+				PRODUCT_NAME = RiseupCashflowExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E100000000000000000000C0 /* Build configuration list for PBXProject "RiseupCashflow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E100000000000000000000C1 /* Debug */,
+				E100000000000000000000C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E100000000000000000000D0 /* Build configuration list for PBXNativeTarget "RiseupCashflow-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E100000000000000000000D1 /* Debug */,
+				E100000000000000000000D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E100000000000000000000E0 /* Build configuration list for PBXNativeTarget "RiseupCashflow-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E100000000000000000000E1 /* Debug */,
+				E100000000000000000000E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E100000000000000000000F0 /* Build configuration list for PBXNativeTarget "RiseupCashflowExtension-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E100000000000000000000F1 /* Debug */,
+				E100000000000000000000F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E10000000000000000000093 /* Build configuration list for PBXNativeTarget "RiseupCashflowExtension-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E10000000000000000000091 /* Debug */,
+				E10000000000000000000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E10000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "riseup-cashflow",
+  "private": true,
+  "description": "Build and release tooling for the Riseup cashflow extension. The extension version lives in extension/manifest.json.",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/pipeline.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
