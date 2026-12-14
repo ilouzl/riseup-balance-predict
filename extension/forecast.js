@@ -144,7 +144,7 @@ async function refreshSavedHint() {
   let saved = '';
   try { saved = await readToken(); } catch (err) { saved = ''; }
   hint.textContent = saved
-    ? 'אסימון שמור במכשיר הזה. השדה נשאר ריק כדי לא להציג אותו.'
+    ? 'האסימון שמור במכשיר הזה. השדה נשאר ריק כדי לא להציג אותו.'
     : '';
 }
 
@@ -178,13 +178,15 @@ async function apiGet(token, path) {
   try { body = text ? JSON.parse(text) : null; } catch (err) { body = null; }
   if (response.status === 403) {
     const detail = scopeDetail(body);
-    throw new Error('לאסימון חסרה הרשאה.' + detail + ' יוצרים אסימון חדש עם יתרות בנק (balances:read) וגם תקציב (budget:read).');
+    const head = detail ? 'לאסימון' + detail : 'לאסימון חסרה הרשאה.';
+    throw new Error(head + ' יוצרים אסימון חדש ובוחרים יתרות בנק (balances:read) ותקציב (budget:read).');
   }
   if (response.status === 429) {
     const wait = body && Number.isFinite(Number(body.retryAfterSeconds))
       ? Math.max(0, Math.min(3600, Math.round(Number(body.retryAfterSeconds))))
       : null;
-    throw new Error(wait == null ? 'יותר מדי בקשות. נסו שוב בעוד רגע.' : 'יותר מדי בקשות. נסו שוב בעוד ' + wait + ' שניות.');
+    const delay = wait == null ? 'רגע' : wait + (wait === 1 ? ' שנייה' : ' שניות');
+    throw new Error('יותר מדי בקשות. נסו שוב בעוד ' + delay + '.');
   }
   return { status: response.status, body };
 }
@@ -194,12 +196,12 @@ async function loadForecast(token) {
   let future = await apiGet(token, '/api/external/future-balances?futureDateForPrediction=' + date);
   if (future.status === 400) {
     const match = String(future.body && future.body.detail || '').match(/up to (\d{4}-\d{2}-\d{2})/);
-    if (!match) throw new Error('התאריך מחוץ לטווח התחזית.');
+    if (!match) throw new Error('התאריך נמצא מחוץ לטווח התחזית.');
     date = match[1];
     future = await apiGet(token, '/api/external/future-balances?futureDateForPrediction=' + date);
   }
   if (future.status === 401) throw new Error('האסימון נדחה. צריך ליצור אסימון חדש.');
-  if (future.status === 403) throw new Error('לאסימון חסרה הרשאת יתרות או תקציב.');
+  if (future.status === 403) throw new Error('לאסימון חסרה הרשאת יתרות או הרשאת תקציב.');
   if (future.status !== 200) throw new Error('בקשת התחזית נכשלה.');
 
   const current = await apiGet(token, '/api/external/balances/current');
@@ -635,8 +637,8 @@ document.getElementById('test-token').addEventListener('click', async () => {
     if (result.status === 401) throw new Error('האסימון נדחה. צריך ליצור אסימון חדש.');
     if (result.status !== 200) throw new Error('הבדיקה נכשלה.');
     setGateMessage(picked.source === 'stored'
-      ? 'האסימון השמור התקבל לקריאת יתרות. הבדיקה לא מציגה אותן.'
-      : 'האסימון התקבל לקריאת יתרות. הוא עדיין לא נשמר — לחצו שמירה. הבדיקה לא מציגה יתרות.', true);
+      ? 'האסימון השמור תקין לקריאת יתרות. הבדיקה לא מציגה אותן.'
+      : 'האסימון תקין לקריאת יתרות. הוא עדיין לא נשמר. צריך ללחוץ על שמירה. הבדיקה לא מציגה את היתרות.', true);
   } catch (err) {
     setGateMessage(err.message || 'הבדיקה נכשלה.', false);
   } finally {
@@ -695,7 +697,7 @@ readToken().then(async token => {
       return;
     }
     graphCard.classList.remove('hidden');
-    note.textContent = err.message || 'לא הצלחנו לטעון את התחזית השמורה.';
+    note.textContent = err.message || 'לא הצלחנו לטעון את התחזית.';
   } finally {
     hideLoading();
   }
