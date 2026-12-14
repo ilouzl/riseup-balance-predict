@@ -16,6 +16,8 @@ Located in `extension/` directory. The extension injects cashflow prediction gra
 ### Extension Files
 - `extension/content.js` — Main injection logic
 - `extension/manifest.json` — Extension manifest (v3)
+- `extension/forecast.html` — Forecast page and the token onboarding (also the options page)
+- `docs/riseup-token.md` — How to create the RiseUp personal access token and where the extension stores it
 
 ### Building/Testing
 1. Load unpacked extension from `chrome://extensions`
